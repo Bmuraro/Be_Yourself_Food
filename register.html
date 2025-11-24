@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Be Yourself Food - Cadastro</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body class="register-page">
+  <div class="container">
+    <div class="row justify-content-center align-items-center min-vh-100 py-4">
+      <div class="col-12 col-sm-10 col-md-6 col-lg-4">
+        <h1 class="text-center text-success mb-5">🌿 Be Yourself Food</h1>
+        <div class="card shadow-sm">
+          <h2 class="m-4 mb-0">Cadastrar-se</h2>
+          <div class="card-body p-4">
+            <form class="register-form" id="registerForm">
+              <div class="mb-3">
+                <select class="form-select" id="accountType" required>
+                  <option value="" selected disabled>Tipo de conta</option>
+                  <option value="cliente">Cliente</option>
+                  <option value="fornecedor">Fornecedor</option>
+                  <option value="empresa">Empresa</option>
+                </select>
+              </div>
+
+              <div class="mb-3">
+                <input type="text" class="form-control" id="name" placeholder="Nome completo" required />
+              </div>
+
+              <div class="mb-3">
+                <input type="email" class="form-control" id="email" placeholder="E-mail" required />
+              </div>
+
+              <div id="cliente-fields" style="display: none">
+                <div class="mb-3">
+                  <input type="text" class="form-control" id="cpf" placeholder="CPF" maxlength="14" />
+                </div>
+              </div>
+
+              <div id="fornecedor-fields" style="display: none">
+                <div class="mb-3">
+                  <input type="text" class="form-control" id="cnpj-fornecedor" placeholder="CNPJ" maxlength="18" />
+                </div>
+                <div class="mb-3">
+                  <input type="text" class="form-control" id="companyName" placeholder="Nome da empresa" />
+                </div>
+              </div>
+
+              <div id="empresa-fields" style="display: none">
+                <div class="mb-3">
+                  <input type="text" class="form-control" id="cnpj-empresa" placeholder="CNPJ" maxlength="18" />
+                </div>
+                <div class="mb-3">
+                  <input type="text" class="form-control" id="tradeName" placeholder="Razão social" />
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <div class="input-group">
+                  <input type="password" class="form-control" id="password" placeholder="Senha" required />
+                  <button class="btn btn-outline-secondary toggle-password" type="button"
+                    onclick="togglePassword('password', 'toggleIcon1')">
+                    <i class="bi bi-eye" id="toggleIcon1"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <div class="input-group">
+                  <input type="password" class="form-control" id="confirmPassword" placeholder="Confirmar senha"
+                    required />
+                  <button class="btn btn-outline-secondary toggle-password" type="button"
+                    onclick="togglePassword('confirmPassword', 'toggleIcon2')">
+                    <i class="bi bi-eye" id="toggleIcon2"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" id="terms" required />
+                <label class="form-check-label" for="terms"> Aceito os termos e condições </label>
+              </div>
+
+              <button type="submit" onclick="location.href='./index.html'"
+                class="btn btn-dark w-100 py-2 mt-2 submit">Cadastrar</button>
+
+              <div class="text-end mt-3">
+                <a href="./login.html" class="text-decoration-none text-secondary">Já tem conta? Faça login</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    function togglePassword(inputId, iconId) {
+      const passwordInput = document.getElementById(inputId);
+      const toggleIcon = document.getElementById(iconId);
+
+      if (passwordInput.type === "password") {
+        passwordInput.type = "text";
+        toggleIcon.classList.remove("bi-eye");
+        toggleIcon.classList.add("bi-eye-slash");
+      } else {
+        passwordInput.type = "password";
+        toggleIcon.classList.remove("bi-eye-slash");
+        toggleIcon.classList.add("bi-eye");
+      }
+    }
+
+    document.getElementById("accountType").addEventListener("change", function () {
+      const clienteFields = document.getElementById("cliente-fields");
+      const fornecedorFields = document.getElementById("fornecedor-fields");
+      const empresaFields = document.getElementById("empresa-fields");
+
+      clienteFields.style.display = "none";
+      fornecedorFields.style.display = "none";
+      empresaFields.style.display = "none";
+
+      document.getElementById("cpf").removeAttribute("required");
+      document.getElementById("cnpj-fornecedor").removeAttribute("required");
+      document.getElementById("companyName").removeAttribute("required");
+      document.getElementById("cnpj-empresa").removeAttribute("required");
+      document.getElementById("tradeName").removeAttribute("required");
+
+      if (this.value === "cliente") {
+        clienteFields.style.display = "block";
+        document.getElementById("cpf").setAttribute("required", "required");
+      } else if (this.value === "fornecedor") {
+        fornecedorFields.style.display = "block";
+        document.getElementById("cnpj-fornecedor").setAttribute("required", "required");
+        document.getElementById("companyName").setAttribute("required", "required");
+      } else if (this.value === "empresa") {
+        empresaFields.style.display = "block";
+        document.getElementById("cnpj-empresa").setAttribute("required", "required");
+        document.getElementById("tradeName").setAttribute("required", "required");
+      }
+    });
+
+    document.getElementById("cpf").addEventListener("input", function (e) {
+      let value = e.target.value.replace(/\D/g, "");
+      if (value.length <= 11) {
+        value = value.replace(/(\d{3})(\d)/, "$1.$2");
+        value = value.replace(/(\d{3})(\d)/, "$1.$2");
+        value = value.replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+      }
+      e.target.value = value;
+    });
+
+    function maskCNPJ(e) {
+      let value = e.target.value.replace(/\D/g, "");
+      if (value.length <= 14) {
+        value = value.replace(/(\d{2})(\d)/, "$1.$2");
+        value = value.replace(/(\d{3})(\d)/, "$1.$2");
+        value = value.replace(/(\d{3})(\d)/, "$1/$2");
+        value = value.replace(/(\d{4})(\d{1,2})$/, "$1-$2");
+      }
+      e.target.value = value;
+    }
+
+    document.getElementById("cnpj-fornecedor").addEventListener("input", maskCNPJ);
+    document.getElementById("cnpj-empresa").addEventListener("input", maskCNPJ);
+
+    document.getElementById("registerForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+      const terms = document.getElementById("terms").checked;
+
+      if (password !== confirmPassword) {
+        showAlert("As senhas não coincidem!", "error");
+        return;
+      }
+
+      if (!terms) {
+        showAlert("Você precisa aceitar os termos e condições.", "error");
+        return;
+      }
+
+      showAlert("Cadastro realizado com sucesso!", "success");
+    });
+
+    function showAlert(message, type) {
+      const alertDiv = document.createElement("div");
+      alertDiv.className = `alert alert-${
+          type === "success" ? "success" : "danger"
+        } alert-dismissible fade show position-fixed top-0 end-0 m-3`;
+      alertDiv.style.zIndex = "9999";
+      alertDiv.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+      document.body.appendChild(alertDiv);
+
+      setTimeout(() => {
+        alertDiv.remove();
+      }, 3000);
+    }
+  </script>
+</body>
+
+</html>
